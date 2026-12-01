@@ -93,7 +93,9 @@ GRANT ALTER ON SCHEMA::dbo TO [copilotSurveyApp];
 GRANT SELECT, INSERT, UPDATE ON SCHEMA::dbo TO [copilotSurveyApp];
 ```
 
-The app creates `SurveyResults` on first use and then reads and writes survey responses. Do not use the SQL server administrator credentials for the app connection.
+The app creates `SurveyResults` on first use and then reads and writes survey responses. After the table has been created successfully, connect as the SQL server administrator to `copilotUsage` and run `REVOKE CREATE TABLE FROM [copilotSurveyApp];` and `REVOKE ALTER ON SCHEMA::dbo FROM [copilotSurveyApp];` to remove the bootstrap permissions.
+
+The existing `SELECT`, `INSERT`, and `UPDATE` grants are sufficient for subsequent survey responses. Do not use the SQL server administrator credentials for the app connection.
 
 ### Step 2. Execute locally and configure secrets
 
