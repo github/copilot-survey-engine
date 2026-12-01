@@ -80,7 +80,11 @@ The web server and SQL database are the minimum requirements for this app to wor
 
 You can use this link to deploy all resources automatically in your Azure subscription [![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fmageroni%2Fcopilot-survey-engine%2Fmain%2Fdeployment%2Ftemplate.json)
 
-For deployments using `deployment/template.bicep`, configure the app's SQL credentials separately from the SQL server administrator credentials. Before starting the app, create a contained database user named `copilotSurveyApp` in the `copilotUsage` database using the password supplied as `sqlApplicationLoginPassword`. Grant that user only the permissions needed by the app:
+Configure the app's SQL credentials separately from the SQL server administrator credentials for either deployment template. Before starting the app, connect as the SQL server administrator to the `copilotUsage` database and create a contained database user named `copilotSurveyApp`.
+
+Both templates disable public network access on the SQL server. Run the SQL below from a host that can resolve and reach its private endpoint, or temporarily enable public access with a firewall rule for your client IP, run the script, and then disable public access again.
+
+For `deployment/template.bicep`, use the password supplied as `sqlApplicationLoginPassword`; for the Deploy to Azure button (`deployment/template.json`), choose a separate application password. When setting `DATABASE_CONNECTION_STRING` manually, use `User ID=copilotSurveyApp` and that application password instead of the administrator credentials. Grant that user only the permissions needed by the app:
 
 ```sql
 CREATE USER [copilotSurveyApp] WITH PASSWORD = '<application-password>';
