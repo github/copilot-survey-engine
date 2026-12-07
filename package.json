@@ -43,7 +43,8 @@
     "protobufjs": "8.6.6",
     "uuid": "11.1.1",
     "brace-expansion": "1.1.21",
-    "fast-copy": "4.1.0"
+    "fast-copy": "4.1.0",
+    "@opentelemetry/instrumentation-http": "0.222.0"
   },
   "engines": {
     "node": ">= 18"
