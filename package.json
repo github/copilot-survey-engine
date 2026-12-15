@@ -23,7 +23,7 @@
     "applicationinsights": "^3.15.0",
     "dedent": "^1.5.1",
     "dotenv": "^16.3.1",
-    "mssql": "^11.0.1",
+    "mssql": "^12.8.4",
     "probot": "^14.3.2"
   },
   "devDependencies": {
@@ -52,7 +52,7 @@
     "@opentelemetry/instrumentation-http": "0.222.0"
   },
   "engines": {
-    "node": ">= 18"
+    "node": ">= 22"
   },
   "jest": {
     "testEnvironment": "node"

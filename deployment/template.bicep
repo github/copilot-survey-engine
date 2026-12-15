@@ -285,7 +285,7 @@ resource appService 'Microsoft.Web/sites@2022-09-01' = {
 
     siteConfig: {
       numberOfWorkers: 1
-      linuxFxVersion: 'NODE|18-lts'
+      linuxFxVersion: 'NODE|22-lts'
       alwaysOn: true
       appSettings: [
         {
