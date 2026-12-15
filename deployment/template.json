@@ -376,7 +376,7 @@
                 "vnetRouteAllEnabled": true,
                 "siteConfig": {
                     "numberOfWorkers": 1,
-                    "linuxFxVersion": "NODE|18-lts",
+                    "linuxFxVersion": "NODE|22-lts",
                     "alwaysOn": true,
                     "appSettings": [
                         {

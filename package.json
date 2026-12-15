@@ -52,7 +52,7 @@
     "@opentelemetry/instrumentation-http": "0.222.0"
   },
   "engines": {
-    "node": ">= 18"
+    "node": ">= 22"
   },
   "jest": {
     "testEnvironment": "node"
